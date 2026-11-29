@@ -25,6 +25,30 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          // Rewrite sitemap.xml and robots.txt origin automatically when deployed to Vercel or a custom APP_URL
+          const rawTarget =
+            process.env.VITE_SITE_URL?.trim() ||
+            (process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL' ? process.env.APP_URL.trim() : '') ||
+            (process.env.VERCEL_PROJECT_PRODUCTION_URL
+              ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+              : '') ||
+            (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : '');
+
+          if (rawTarget && /^https?:\/\//i.test(rawTarget)) {
+            const targetOrigin = rawTarget.replace(/\/+$/, '');
+            const defaultOrigin =
+              'https://ais-pre-bxke3gehjaunoxcmsegkzr-721599435320.europe-west2.run.app';
+            for (const fileName of ['sitemap.xml', 'robots.txt']) {
+              const targetPath = path.join(distDir, fileName);
+              if (fs.existsSync(targetPath)) {
+                const updated = fs
+                  .readFileSync(targetPath, 'utf8')
+                  .replaceAll(defaultOrigin, targetOrigin);
+                fs.writeFileSync(targetPath, updated, 'utf8');
+              }
+            }
+          }
         },
       },
     ],
