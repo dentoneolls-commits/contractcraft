@@ -1,0 +1,6 @@
+{
+  "name": "ContractCraft",
+  "description": "Instant legal and business document generator for freelancers, landlords, agencies, and small business owners with live multi-currency pricing and instant PDF/Word export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

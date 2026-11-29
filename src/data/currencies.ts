@@ -1,0 +1,185 @@
+export interface CurrencyInfo {
+  code: string;
+  name: string;
+  country: string;
+  symbol: string;
+  flag: string;
+  fallbackRate: number; // Units per 1 USD
+  decimals?: number;
+  featured?: boolean;
+}
+
+export const WORLD_CURRENCIES: CurrencyInfo[] = [
+  // Featured major world & regional currencies
+  { code: 'USD', name: 'US Dollar', country: 'United States', symbol: '$', flag: '🇺🇸', fallbackRate: 1, decimals: 2, featured: true },
+  { code: 'KES', name: 'Kenyan Shilling', country: 'Kenya', symbol: 'KSh', flag: '🇰🇪', fallbackRate: 129.5, decimals: 0, featured: true },
+  { code: 'EUR', name: 'Euro', country: 'European Union', symbol: '€', flag: '🇪🇺', fallbackRate: 0.92, decimals: 2, featured: true },
+  { code: 'GBP', name: 'British Pound', country: 'United Kingdom', symbol: '£', flag: '🇬🇧', fallbackRate: 0.79, decimals: 2, featured: true },
+  { code: 'NGN', name: 'Nigerian Naira', country: 'Nigeria', symbol: '₦', flag: '🇳🇬', fallbackRate: 1550, decimals: 0, featured: true },
+  { code: 'ZAR', name: 'South African Rand', country: 'South Africa', symbol: 'R', flag: '🇿🇦', fallbackRate: 18.2, decimals: 2, featured: true },
+  { code: 'UGX', name: 'Ugandan Shilling', country: 'Uganda', symbol: 'USh', flag: '🇺🇬', fallbackRate: 3720, decimals: 0, featured: true },
+  { code: 'TZS', name: 'Tanzanian Shilling', country: 'Tanzania', symbol: 'TSh', flag: '🇹🇿', fallbackRate: 2680, decimals: 0, featured: true },
+  { code: 'RWF', name: 'Rwandan Franc', country: 'Rwanda', symbol: 'FRw', flag: '🇷🇼', fallbackRate: 1365, decimals: 0, featured: true },
+  { code: 'GHS', name: 'Ghanaian Cedi', country: 'Ghana', symbol: '₵', flag: '🇬🇭', fallbackRate: 15.8, decimals: 2, featured: true },
+  { code: 'INR', name: 'Indian Rupee', country: 'India', symbol: '₹', flag: '🇮🇳', fallbackRate: 84.4, decimals: 0, featured: true },
+  { code: 'CAD', name: 'Canadian Dollar', country: 'Canada', symbol: 'C$', flag: '🇨🇦', fallbackRate: 1.39, decimals: 2, featured: true },
+  { code: 'AUD', name: 'Australian Dollar', country: 'Australia', symbol: 'A$', flag: '🇦🇺', fallbackRate: 1.53, decimals: 2, featured: true },
+  { code: 'AED', name: 'UAE Dirham', country: 'United Arab Emirates', symbol: 'د.إ', flag: '🇦🇪', fallbackRate: 3.67, decimals: 2, featured: true },
+  { code: 'SAR', name: 'Saudi Riyal', country: 'Saudi Arabia', symbol: '﷼', flag: '🇸🇦', fallbackRate: 3.75, decimals: 2, featured: true },
+  { code: 'JPY', name: 'Japanese Yen', country: 'Japan', symbol: '¥', flag: '🇯🇵', fallbackRate: 153.5, decimals: 0, featured: true },
+  { code: 'CNY', name: 'Chinese Yuan', country: 'China', symbol: '¥', flag: '🇨🇳', fallbackRate: 7.24, decimals: 2, featured: true },
+  { code: 'BRL', name: 'Brazilian Real', country: 'Brazil', symbol: 'R$', flag: '🇧🇷', fallbackRate: 5.78, decimals: 2, featured: true },
+  { code: 'MXN', name: 'Mexican Peso', country: 'Mexico', symbol: '$', flag: '🇲🇽', fallbackRate: 20.1, decimals: 2, featured: true },
+  { code: 'SGD', name: 'Singapore Dollar', country: 'Singapore', symbol: 'S$', flag: '🇸🇬', fallbackRate: 1.34, decimals: 2, featured: true },
+  { code: 'CHF', name: 'Swiss Franc', country: 'Switzerland', symbol: 'CHF', flag: '🇨🇭', fallbackRate: 0.88, decimals: 2, featured: true },
+
+  // Global world currencies (alphabetical by country/code)
+  { code: 'AFN', name: 'Afghan Afghani', country: 'Afghanistan', symbol: '؋', flag: '🇦🇫', fallbackRate: 70.5, decimals: 0 },
+  { code: 'ALL', name: 'Albanian Lek', country: 'Albania', symbol: 'L', flag: '🇦🇱', fallbackRate: 92.5, decimals: 0 },
+  { code: 'DZD', name: 'Algerian Dinar', country: 'Algeria', symbol: 'د.ج', flag: '🇩🇿', fallbackRate: 134, decimals: 0 },
+  { code: 'AOA', name: 'Angolan Kwanza', country: 'Angola', symbol: 'Kz', flag: '🇦🇴', fallbackRate: 912, decimals: 0 },
+  { code: 'ARS', name: 'Argentine Peso', country: 'Argentina', symbol: '$', flag: '🇦🇷', fallbackRate: 995, decimals: 0 },
+  { code: 'AMD', name: 'Armenian Dram', country: 'Armenia', symbol: '֏', flag: '🇦🇲', fallbackRate: 388, decimals: 0 },
+  { code: 'AWG', name: 'Aruban Florin', country: 'Aruba', symbol: 'ƒ', flag: '🇦🇼', fallbackRate: 1.79, decimals: 2 },
+  { code: 'AZN', name: 'Azerbaijani Manat', country: 'Azerbaijan', symbol: '₼', flag: '🇦🇿', fallbackRate: 1.7, decimals: 2 },
+  { code: 'BSD', name: 'Bahamian Dollar', country: 'Bahamas', symbol: '$', flag: '🇧🇸', fallbackRate: 1, decimals: 2 },
+  { code: 'BHD', name: 'Bahraini Dinar', country: 'Bahrain', symbol: '.د.ب', flag: '🇧🇭', fallbackRate: 0.376, decimals: 2 },
+  { code: 'BDT', name: 'Bangladeshi Taka', country: 'Bangladesh', symbol: '৳', flag: '🇧🇩', fallbackRate: 119.5, decimals: 0 },
+  { code: 'BBD', name: 'Barbadian Dollar', country: 'Barbados', symbol: '$', flag: '🇧🇧', fallbackRate: 2, decimals: 2 },
+  { code: 'BYN', name: 'Belarusian Ruble', country: 'Belarus', symbol: 'Br', flag: '🇧🇾', fallbackRate: 3.27, decimals: 2 },
+  { code: 'BZD', name: 'Belize Dollar', country: 'Belize', symbol: 'BZ$', flag: '🇧🇿', fallbackRate: 2, decimals: 2 },
+  { code: 'BMD', name: 'Bermudian Dollar', country: 'Bermuda', symbol: '$', flag: '🇧🇲', fallbackRate: 1, decimals: 2 },
+  { code: 'BTN', name: 'Bhutanese Ngultrum', country: 'Bhutan', symbol: 'Nu.', flag: '🇧🇹', fallbackRate: 84.4, decimals: 0 },
+  { code: 'BOB', name: 'Bolivian Boliviano', country: 'Bolivia', symbol: 'Bs.', flag: '🇧🇴', fallbackRate: 6.91, decimals: 2 },
+  { code: 'BAM', name: 'Bosnia Convertible Mark', country: 'Bosnia & Herzegovina', symbol: 'KM', flag: '🇧🇦', fallbackRate: 1.8, decimals: 2 },
+  { code: 'BWP', name: 'Botswana Pula', country: 'Botswana', symbol: 'P', flag: '🇧🇼', fallbackRate: 13.5, decimals: 2 },
+  { code: 'BND', name: 'Brunei Dollar', country: 'Brunei', symbol: '$', flag: '🇧🇳', fallbackRate: 1.34, decimals: 2 },
+  { code: 'BGN', name: 'Bulgarian Lev', country: 'Bulgaria', symbol: 'лв', flag: '🇧🇬', fallbackRate: 1.8, decimals: 2 },
+  { code: 'BIF', name: 'Burundian Franc', country: 'Burundi', symbol: 'FBu', flag: '🇧🇮', fallbackRate: 2910, decimals: 0 },
+  { code: 'KHR', name: 'Cambodian Riel', country: 'Cambodia', symbol: '៛', flag: '🇰🇭', fallbackRate: 4065, decimals: 0 },
+  { code: 'CVE', name: 'Cape Verdean Escudo', country: 'Cape Verde', symbol: '$', flag: '🇨🇻', fallbackRate: 101.5, decimals: 0 },
+  { code: 'KYD', name: 'Cayman Islands Dollar', country: 'Cayman Islands', symbol: '$', flag: '🇰🇾', fallbackRate: 0.83, decimals: 2 },
+  { code: 'XAF', name: 'Central African CFA Franc', country: 'CEMAC (Cameroon, Gabon, etc.)', symbol: 'FCFA', flag: '🇨🇲', fallbackRate: 604, decimals: 0 },
+  { code: 'CLP', name: 'Chilean Peso', country: 'Chile', symbol: '$', flag: '🇨🇱', fallbackRate: 970, decimals: 0 },
+  { code: 'COP', name: 'Colombian Peso', country: 'Colombia', symbol: '$', flag: '🇨🇴', fallbackRate: 4380, decimals: 0 },
+  { code: 'KMF', name: 'Comorian Franc', country: 'Comoros', symbol: 'CF', flag: '🇰🇲', fallbackRate: 453, decimals: 0 },
+  { code: 'CDF', name: 'Congolese Franc', country: 'DR Congo', symbol: 'FC', flag: '🇨🇩', fallbackRate: 2850, decimals: 0 },
+  { code: 'CRC', name: 'Costa Rican Colón', country: 'Costa Rica', symbol: '₡', flag: '🇨🇷', fallbackRate: 512, decimals: 0 },
+  { code: 'CUP', name: 'Cuban Peso', country: 'Cuba', symbol: '$', flag: '🇨🇺', fallbackRate: 24, decimals: 2 },
+  { code: 'CZK', name: 'Czech Koruna', country: 'Czechia', symbol: 'Kč', flag: '🇨🇿', fallbackRate: 23.4, decimals: 0 },
+  { code: 'DKK', name: 'Danish Krone', country: 'Denmark', symbol: 'kr', flag: '🇩🇰', fallbackRate: 6.87, decimals: 2 },
+  { code: 'DJF', name: 'Djiboutian Franc', country: 'Djibouti', symbol: 'Fdj', flag: '🇩🇯', fallbackRate: 177.7, decimals: 0 },
+  { code: 'DOP', name: 'Dominican Peso', country: 'Dominican Republic', symbol: 'RD$', flag: '🇩🇴', fallbackRate: 60.2, decimals: 0 },
+  { code: 'XCD', name: 'East Caribbean Dollar', country: 'Eastern Caribbean', symbol: 'EC$', flag: '🇦🇬', fallbackRate: 2.7, decimals: 2 },
+  { code: 'EGP', name: 'Egyptian Pound', country: 'Egypt', symbol: 'E£', flag: '🇪🇬', fallbackRate: 49.3, decimals: 0 },
+  { code: 'ERN', name: 'Eritrean Nakfa', country: 'Eritrea', symbol: 'Nfk', flag: '🇪🇷', fallbackRate: 15, decimals: 2 },
+  { code: 'SZL', name: 'Swazi Lilangeni', country: 'Eswatini', symbol: 'E', flag: '🇸🇿', fallbackRate: 18.2, decimals: 2 },
+  { code: 'ETB', name: 'Ethiopian Birr', country: 'Ethiopia', symbol: 'Br', flag: '🇪🇹', fallbackRate: 122, decimals: 0 },
+  { code: 'FJD', name: 'Fijian Dollar', country: 'Fiji', symbol: 'FJ$', flag: '🇫🇯', fallbackRate: 2.26, decimals: 2 },
+  { code: 'GMD', name: 'Gambian Dalasi', country: 'Gambia', symbol: 'D', flag: '🇬🇲', fallbackRate: 70.5, decimals: 0 },
+  { code: 'GEL', name: 'Georgian Lari', country: 'Georgia', symbol: '₾', flag: '🇬🇪', fallbackRate: 2.73, decimals: 2 },
+  { code: 'GTQ', name: 'Guatemalan Quetzal', country: 'Guatemala', symbol: 'Q', flag: '🇬🇹', fallbackRate: 7.72, decimals: 2 },
+  { code: 'GNF', name: 'Guinean Franc', country: 'Guinea', symbol: 'FG', flag: '🇬🇳', fallbackRate: 8620, decimals: 0 },
+  { code: 'GYD', name: 'Guyanese Dollar', country: 'Guyana', symbol: 'G$', flag: '🇬🇾', fallbackRate: 209, decimals: 0 },
+  { code: 'HTG', name: 'Haitian Gourde', country: 'Haiti', symbol: 'G', flag: '🇭🇹', fallbackRate: 131, decimals: 0 },
+  { code: 'HNL', name: 'Honduran Lempira', country: 'Honduras', symbol: 'L', flag: '🇭🇳', fallbackRate: 25.1, decimals: 2 },
+  { code: 'HKD', name: 'Hong Kong Dollar', country: 'Hong Kong', symbol: 'HK$', flag: '🇭🇰', fallbackRate: 7.78, decimals: 2 },
+  { code: 'HUF', name: 'Hungarian Forint', country: 'Hungary', symbol: 'Ft', flag: '🇭🇺', fallbackRate: 376, decimals: 0 },
+  { code: 'ISK', name: 'Icelandic Króna', country: 'Iceland', symbol: 'kr', flag: '🇮🇸', fallbackRate: 138, decimals: 0 },
+  { code: 'IDR', name: 'Indonesian Rupiah', country: 'Indonesia', symbol: 'Rp', flag: '🇮🇩', fallbackRate: 15850, decimals: 0 },
+  { code: 'IRR', name: 'Iranian Rial', country: 'Iran', symbol: '﷼', flag: '🇮🇷', fallbackRate: 42000, decimals: 0 },
+  { code: 'IQD', name: 'Iraqi Dinar', country: 'Iraq', symbol: 'ع.د', flag: '🇮🇶', fallbackRate: 1310, decimals: 0 },
+  { code: 'ILS', name: 'Israeli New Shekel', country: 'Israel', symbol: '₪', flag: '🇮🇱', fallbackRate: 3.74, decimals: 2 },
+  { code: 'JMD', name: 'Jamaican Dollar', country: 'Jamaica', symbol: 'J$', flag: '🇯🇲', fallbackRate: 158, decimals: 0 },
+  { code: 'JOD', name: 'Jordanian Dinar', country: 'Jordan', symbol: 'د.ا', flag: '🇯🇴', fallbackRate: 0.709, decimals: 2 },
+  { code: 'KZT', name: 'Kazakhstani Tenge', country: 'Kazakhstan', symbol: '₸', flag: '🇰🇿', fallbackRate: 495, decimals: 0 },
+  { code: 'KWD', name: 'Kuwaiti Dinar', country: 'Kuwait', symbol: 'د.ك', flag: '🇰🇼', fallbackRate: 0.307, decimals: 2 },
+  { code: 'KGS', name: 'Kyrgyzstani Som', country: 'Kyrgyzstan', symbol: 'с', flag: '🇰🇬', fallbackRate: 86.2, decimals: 0 },
+  { code: 'LAK', name: 'Lao Kip', country: 'Laos', symbol: '₭', flag: '🇱🇦', fallbackRate: 21900, decimals: 0 },
+  { code: 'LBP', name: 'Lebanese Pound', country: 'Lebanon', symbol: 'ل.ل', flag: '🇱🇧', fallbackRate: 89500, decimals: 0 },
+  { code: 'LSL', name: 'Lesotho Loti', country: 'Lesotho', symbol: 'L', flag: '🇱🇸', fallbackRate: 18.2, decimals: 2 },
+  { code: 'LRD', name: 'Liberian Dollar', country: 'Liberia', symbol: 'L$', flag: '🇱🇷', fallbackRate: 191, decimals: 0 },
+  { code: 'LYD', name: 'Libyan Dinar', country: 'Libya', symbol: 'ل.د', flag: '🇱🇾', fallbackRate: 4.86, decimals: 2 },
+  { code: 'MOP', name: 'Macanese Pataca', country: 'Macau', symbol: 'MOP$', flag: '🇲🇴', fallbackRate: 8.01, decimals: 2 },
+  { code: 'MGA', name: 'Malagasy Ariary', country: 'Madagascar', symbol: 'Ar', flag: '🇲🇬', fallbackRate: 4630, decimals: 0 },
+  { code: 'MWK', name: 'Malawian Kwacha', country: 'Malawi', symbol: 'MK', flag: '🇲🇼', fallbackRate: 1734, decimals: 0 },
+  { code: 'MYR', name: 'Malaysian Ringgit', country: 'Malaysia', symbol: 'RM', flag: '🇲🇾', fallbackRate: 4.46, decimals: 2 },
+  { code: 'MVR', name: 'Maldivian Rufiyaa', country: 'Maldives', symbol: 'Rf', flag: '🇲🇻', fallbackRate: 15.4, decimals: 2 },
+  { code: 'MRU', name: 'Mauritanian Ouguiya', country: 'Mauritania', symbol: 'UM', flag: '🇲🇷', fallbackRate: 39.8, decimals: 2 },
+  { code: 'MUR', name: 'Mauritian Rupee', country: 'Mauritius', symbol: '₨', flag: '🇲🇺', fallbackRate: 46.5, decimals: 0 },
+  { code: 'MDL', name: 'Moldovan Leu', country: 'Moldova', symbol: 'L', flag: '🇲🇩', fallbackRate: 18.1, decimals: 2 },
+  { code: 'MNT', name: 'Mongolian Tögrög', country: 'Mongolia', symbol: '₮', flag: '🇲🇳', fallbackRate: 3410, decimals: 0 },
+  { code: 'MAD', name: 'Moroccan Dirham', country: 'Morocco', symbol: 'د.م.', flag: '🇲🇦', fallbackRate: 9.95, decimals: 2 },
+  { code: 'MZN', name: 'Mozambican Metical', country: 'Mozambique', symbol: 'MT', flag: '🇲🇿', fallbackRate: 63.9, decimals: 0 },
+  { code: 'MMK', name: 'Myanmar Kyat', country: 'Myanmar', symbol: 'K', flag: '🇲🇲', fallbackRate: 2100, decimals: 0 },
+  { code: 'NAD', name: 'Namibian Dollar', country: 'Namibia', symbol: 'N$', flag: '🇳🇦', fallbackRate: 18.2, decimals: 2 },
+  { code: 'NPR', name: 'Nepalese Rupee', country: 'Nepal', symbol: '₨', flag: '🇳🇵', fallbackRate: 135, decimals: 0 },
+  { code: 'NZD', name: 'New Zealand Dollar', country: 'New Zealand', symbol: 'NZ$', flag: '🇳🇿', fallbackRate: 1.69, decimals: 2 },
+  { code: 'NIO', name: 'Nicaraguan Córdoba', country: 'Nicaragua', symbol: 'C$', flag: '🇳🇮', fallbackRate: 36.8, decimals: 2 },
+  { code: 'MKD', name: 'Macedonian Denar', country: 'North Macedonia', symbol: 'ден', flag: '🇲🇰', fallbackRate: 56.8, decimals: 0 },
+  { code: 'NOK', name: 'Norwegian Krone', country: 'Norway', symbol: 'kr', flag: '🇳🇴', fallbackRate: 11.1, decimals: 2 },
+  { code: 'OMR', name: 'Omani Rial', country: 'Oman', symbol: 'ر.ع.', flag: '🇴🇲', fallbackRate: 0.385, decimals: 2 },
+  { code: 'PKR', name: 'Pakistani Rupee', country: 'Pakistan', symbol: '₨', flag: '🇵🇰', fallbackRate: 278, decimals: 0 },
+  { code: 'PAB', name: 'Panamanian Balboa', country: 'Panama', symbol: 'B/.', flag: '🇵🇦', fallbackRate: 1, decimals: 2 },
+  { code: 'PGK', name: 'Papua New Guinean Kina', country: 'Papua New Guinea', symbol: 'K', flag: '🇵🇬', fallbackRate: 3.96, decimals: 2 },
+  { code: 'PYG', name: 'Paraguayan Guaraní', country: 'Paraguay', symbol: '₲', flag: '🇵🇾', fallbackRate: 7810, decimals: 0 },
+  { code: 'PEN', name: 'Peruvian Sol', country: 'Peru', symbol: 'S/', flag: '🇵🇪', fallbackRate: 3.78, decimals: 2 },
+  { code: 'PHP', name: 'Philippine Peso', country: 'Philippines', symbol: '₱', flag: '🇵🇭', fallbackRate: 58.6, decimals: 0 },
+  { code: 'PLN', name: 'Polish Złoty', country: 'Poland', symbol: 'zł', flag: '🇵🇱', fallbackRate: 4.04, decimals: 2 },
+  { code: 'QAR', name: 'Qatari Riyal', country: 'Qatar', symbol: 'ر.ق', flag: '🇶🇦', fallbackRate: 3.64, decimals: 2 },
+  { code: 'RON', name: 'Romanian Leu', country: 'Romania', symbol: 'lei', flag: '🇷🇴', fallbackRate: 4.59, decimals: 2 },
+  { code: 'RUB', name: 'Russian Ruble', country: 'Russia', symbol: '₽', flag: '🇷🇺', fallbackRate: 98.5, decimals: 0 },
+  { code: 'WST', name: 'Samoan Tālā', country: 'Samoa', symbol: 'WS$', flag: '🇼🇸', fallbackRate: 2.78, decimals: 2 },
+  { code: 'RSD', name: 'Serbian Dinar', country: 'Serbia', symbol: 'дин.', flag: '🇷🇸', fallbackRate: 108, decimals: 0 },
+  { code: 'SCR', name: 'Seychellois Rupee', country: 'Seychelles', symbol: '₨', flag: '🇸🇨', fallbackRate: 13.9, decimals: 2 },
+  { code: 'SLL', name: 'Sierra Leonean Leone', country: 'Sierra Leone', symbol: 'Le', flag: '🇸🇱', fallbackRate: 22.7, decimals: 2 },
+  { code: 'SBD', name: 'Solomon Islands Dollar', country: 'Solomon Islands', symbol: 'SI$', flag: '🇸🇧', fallbackRate: 8.45, decimals: 2 },
+  { code: 'SOS', name: 'Somali Shilling', country: 'Somalia', symbol: 'Sh.So.', flag: '🇸🇴', fallbackRate: 571, decimals: 0 },
+  { code: 'KRW', name: 'South Korean Won', country: 'South Korea', symbol: '₩', flag: '🇰🇷', fallbackRate: 1395, decimals: 0 },
+  { code: 'SSP', name: 'South Sudanese Pound', country: 'South Sudan', symbol: 'SS£', flag: '🇸🇸', fallbackRate: 3350, decimals: 0 },
+  { code: 'LKR', name: 'Sri Lankan Rupee', country: 'Sri Lanka', symbol: 'Rs', flag: '🇱🇰', fallbackRate: 292, decimals: 0 },
+  { code: 'SDG', name: 'Sudanese Pound', country: 'Sudan', symbol: 'ج.س.', flag: '🇸🇩', fallbackRate: 601, decimals: 0 },
+  { code: 'SRD', name: 'Surinamese Dollar', country: 'Suriname', symbol: '$', flag: '🇸🇷', fallbackRate: 35.1, decimals: 2 },
+  { code: 'SEK', name: 'Swedish Krona', country: 'Sweden', symbol: 'kr', flag: '🇸🇪', fallbackRate: 10.75, decimals: 2 },
+  { code: 'SYP', name: 'Syrian Pound', country: 'Syria', symbol: '£S', flag: '🇸🇾', fallbackRate: 13000, decimals: 0 },
+  { code: 'TWD', name: 'New Taiwan Dollar', country: 'Taiwan', symbol: 'NT$', flag: '🇹🇼', fallbackRate: 32.4, decimals: 0 },
+  { code: 'TJS', name: 'Tajikistani Somoni', country: 'Tajikistan', symbol: 'ЅМ', flag: '🇹🇯', fallbackRate: 10.7, decimals: 2 },
+  { code: 'THB', name: 'Thai Baht', country: 'Thailand', symbol: '฿', flag: '🇹🇭', fallbackRate: 34.6, decimals: 0 },
+  { code: 'TOP', name: 'Tongan Paʻanga', country: 'Tonga', symbol: 'T$', flag: '🇹🇴', fallbackRate: 2.38, decimals: 2 },
+  { code: 'TTD', name: 'Trinidad & Tobago Dollar', country: 'Trinidad & Tobago', symbol: 'TT$', flag: '🇹🇹', fallbackRate: 6.78, decimals: 2 },
+  { code: 'TND', name: 'Tunisian Dinar', country: 'Tunisia', symbol: 'د.ت', flag: '🇹🇳', fallbackRate: 3.13, decimals: 2 },
+  { code: 'TRY', name: 'Turkish Lira', country: 'Turkey', symbol: '₺', flag: '🇹🇷', fallbackRate: 34.4, decimals: 2 },
+  { code: 'TMT', name: 'Turkmenistani Manat', country: 'Turkmenistan', symbol: 'm', flag: '🇹🇲', fallbackRate: 3.5, decimals: 2 },
+  { code: 'UAH', name: 'Ukrainian Hryvnia', country: 'Ukraine', symbol: '₴', flag: '🇺🇦', fallbackRate: 41.3, decimals: 0 },
+  { code: 'UYU', name: 'Uruguayan Peso', country: 'Uruguay', symbol: '$U', flag: '🇺🇾', fallbackRate: 42.3, decimals: 0 },
+  { code: 'UZS', name: 'Uzbekistani Som', country: 'Uzbekistan', symbol: "so'm", flag: '🇺🇿', fallbackRate: 12820, decimals: 0 },
+  { code: 'VUV', name: 'Vanuatu Vatu', country: 'Vanuatu', symbol: 'VT', flag: '🇻🇺', fallbackRate: 121, decimals: 0 },
+  { code: 'VES', name: 'Venezuelan Bolívar', country: 'Venezuela', symbol: 'Bs.S', flag: '🇻🇪', fallbackRate: 44.8, decimals: 2 },
+  { code: 'VND', name: 'Vietnamese Dong', country: 'Vietnam', symbol: '₫', flag: '🇻🇳', fallbackRate: 25380, decimals: 0 },
+  { code: 'XOF', name: 'West African CFA Franc', country: 'UEMOA (Senegal, Côte d’Ivoire, etc.)', symbol: 'CFA', flag: '🇸🇳', fallbackRate: 604, decimals: 0 },
+  { code: 'YER', name: 'Yemeni Rial', country: 'Yemen', symbol: '﷼', flag: '🇾🇪', fallbackRate: 250, decimals: 0 },
+  { code: 'ZMW', name: 'Zambian Kwacha', country: 'Zambia', symbol: 'ZK', flag: '🇿🇲', fallbackRate: 27.1, decimals: 2 },
+  { code: 'ZWL', name: 'Zimbabwe Gold', country: 'Zimbabwe', symbol: 'ZiG', flag: '🇿🇼', fallbackRate: 13.8, decimals: 2 },
+];
+
+export const CURRENCY_MAP: Record<string, CurrencyInfo> = Object.fromEntries(
+  WORLD_CURRENCIES.map((c) => [c.code, c])
+);
+
+export function getCurrencyInfo(code: string): CurrencyInfo {
+  return CURRENCY_MAP[code] || CURRENCY_MAP['USD'];
+}
+
+export function formatCurrencyAmount(amount: number, code: string): string {
+  const info = getCurrencyInfo(code);
+  const decimals = info.decimals ?? (amount >= 100 ? 0 : 2);
+  const rounded = decimals === 0 ? Math.round(amount) : Number(amount.toFixed(decimals));
+  const formattedNumber = rounded.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+
+  // Clean spacing depending on symbol style
+  const needsSpace = info.symbol.length > 1 && !info.symbol.endsWith('$');
+  return needsSpace ? `${info.symbol} ${formattedNumber}` : `${info.symbol}${formattedNumber}`;
+}
